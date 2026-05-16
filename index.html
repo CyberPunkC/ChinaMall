@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>China Mall | Everything You Need. All Under One Roof.</title>
+    <meta name="description" content="Discover China Mall, the destination for electronics, fashion, household items, and more. Quality Chinese imports at unbeatable prices. Visit us today!">
+    
+    <!-- SEO Meta Tags -->
+    <meta property="og:title" content="China Mall | Everything You Need. All Under One Roof.">
+    <meta property="og:description" content="Quality Chinese imports, electronics, fashion, and more. The ultimate shopping experience.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏮</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CDN with Custom Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mallRed: '#CC0000',
+                        mallGold: '#FFD700',
+                        mallBlack: '#1A1A1A',
+                        mallOffWhite: '#F9F5F0',
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['DM Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'shimmer': 'shimmer 2s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-mallOffWhite text-mallBlack font-body;
+            }
+            h1, h2, h3, h4 {
+                @apply font-heading;
+            }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #1A1A1A 0%, #CC0000 50%, #1A1A1A 100%);
+            background-size: 400% 400%;
+            animation: meshGradient 15s ease infinite;
+        }
+
+        @keyframes meshGradient {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-scrolled {
+            @apply bg-mallBlack/90 backdrop-blur-md py-3 shadow-2xl border-mallGold;
+        }
+
+        .category-card:hover {
+            @apply -translate-y-2 shadow-xl;
+            transition: all 0.3s ease;
+        }
+
+        .shimmer-bg {
+            background: linear-gradient(90deg, #CC0000 0%, #FFD700 50%, #CC0000 100%);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #CC0000;
+            border-radius: 10px;
+        }
+
+        /* Floating WhatsApp Button Pulse */
+        .whatsapp-pulse {
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-4 px-4 md:px-10 flex items-center justify-between text-white border-b-2 border-mallGold/0">
+        <div class="flex items-center gap-3">
+            <div class="hidden sm:flex w-10 h-10 bg-mallRed items-center justify-center rounded-sm">
+                <span class="text-mallGold text-2xl font-bold">🏮</span>
+            </div>
+            <a href="#home" class="text-xl md:text-3xl font-heading font-black tracking-widest text-white uppercase">CHINA<span class="text-mallGold">MALL</span></a>
+        </div>
+        
+        <!-- Desktop Menu -->
+        <ul class="hidden lg:flex space-x-8 font-medium uppercase text-xs tracking-tighter">
+            <li><a href="#home" class="text-mallGold transition-colors">Home</a></li>
+            <li><a href="#categories" class="hover:text-mallGold transition-colors">Categories</a></li>
+            <li><a href="#deals" class="hover:text-mallGold transition-colors">Deals</a></li>
+            <li><a href="#vendors" class="hover:text-mallGold transition-colors">Vendors</a></li>
+            <li><a href="#about" class="hover:text-mallGold transition-colors">About</a></li>
+            <li><a href="#contact" class="hover:text-mallGold transition-colors">Contact</a></li>
+        </ul>
+
+        <div class="hidden lg:block">
+            <a href="#contact" class="bg-mallRed text-white px-6 py-2 rounded-sm text-xs font-bold uppercase tracking-widest hover:bg-red-700 transition-all duration-300">CONTACT US</a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="menu-btn" class="lg:hidden text-mallGold text-2xl">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed top-0 right-0 h-screen w-full bg-mallBlack/95 z-50 transform translate-x-full transition-transform duration-500 flex flex-col items-center justify-center space-y-8 text-2xl font-heading">
+            <button id="close-menu" class="absolute top-6 right-6 text-mallGold text-4xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <a href="#home" class="mobile-link text-white hover:text-mallGold">Home</a>
+            <a href="#categories" class="mobile-link text-white hover:text-mallGold">Categories</a>
+            <a href="#deals" class="mobile-link text-white hover:text-mallGold">Deals</a>
+            <a href="#vendors" class="mobile-link text-white hover:text-mallGold">Vendors</a>
+            <a href="#about" class="mobile-link text-white hover:text-mallGold">About</a>
+            <a href="#contact" class="mobile-link text-white hover:text-mallGold">Contact</a>
+            <div class="pt-10">
+                <a href="#contact" class="bg-mallGold text-mallBlack px-10 py-3 rounded-full font-bold">VISIT NOW</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center bg-mallRed pt-20 overflow-hidden">
+        <!-- Professional Polish Background Decor -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#FFD700 1px, transparent 1px); background-size: 30px 30px;"></div>
+        <div class="absolute -right-20 -top-20 w-[600px] h-[600px] bg-mallGold rounded-full blur-[150px] opacity-20 pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-20 w-96 h-96 bg-mallBlack rounded-full blur-[120px] opacity-40 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 w-full grid grid-cols-1 lg:grid-cols-5 gap-12 items-center relative z-10">
+            <div class="lg:col-span-3 text-left">
+                <span class="inline-block px-4 py-1 bg-mallGold/20 text-mallGold rounded-sm text-[10px] font-bold tracking-[0.2em] uppercase mb-6 reveal">Premium Retail Destination</span>
+                <h1 class="text-5xl md:text-8xl font-heading font-bold text-white mb-6 leading-tight reveal">Everything You Need. <br/><span class="text-mallGold">All Under One Roof.</span></h1>
+                <p class="text-lg md:text-xl text-white/90 mb-10 max-w-xl reveal font-light" style="transition-delay: 0.2s">Experience the ultimate destination for high-quality electronics, fashion, and household imports at unbeatable prices.</p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-start gap-4 reveal" style="transition-delay: 0.4s">
+                    <a href="#categories" class="w-full sm:w-auto bg-mallGold text-mallBlack px-10 py-4 rounded-sm font-bold uppercase tracking-wider text-sm shadow-2xl hover:scale-105 transition-all">Shop the Mall</a>
+                    <a href="#deals" class="w-full sm:w-auto bg-transparent border-2 border-white text-white px-10 py-4 rounded-sm font-bold uppercase tracking-wider text-sm hover:bg-white hover:text-mallRed transition-all">View Hot Deals</a>
+                </div>
+            </div>
+
+            <!-- Spotlight Card -->
+            <div class="lg:col-span-2 hidden lg:block reveal" style="transition-delay: 0.6s">
+                <div class="bg-white/10 backdrop-blur-md p-8 border border-white/20 rounded-lg shadow-2xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="bg-mallGold text-mallBlack text-[10px] font-black px-3 py-1 rounded-sm uppercase tracking-widest">Limited Time Offer</div>
+                        <div class="text-white/50 text-[10px] font-bold uppercase">Stall #204</div>
+                    </div>
+                    <h3 class="text-white text-3xl font-heading font-bold mb-2">50% OFF Electronics</h3>
+                    <p class="text-white/70 text-sm mb-6 leading-relaxed">Bulk discounts available for registered wholesalers. Visit "Dragon Tech" today for exclusive seasonal deals.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-end text-white text-[10px] font-bold uppercase tracking-widest opacity-80">
+                            <span>Claimed</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="h-1 bg-white/20 w-full rounded-full overflow-hidden">
+                            <div class="bg-mallGold h-full w-3/4 shimmer-bg"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex items-center gap-4 text-white/60 text-xs">
+                        <div class="flex -space-x-2">
+                            <div class="w-6 h-6 rounded-full border-2 border-mallBlack bg-gray-400"></div>
+                            <div class="w-6 h-6 rounded-full border-2 border-mallBlack bg-gray-500"></div>
+                            <div class="w-6 h-6 rounded-full border-2 border-mallBlack bg-gray-600"></div>
+                        </div>
+                        <span>+2.4k claimed today</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="bg-mallBlack py-10 px-4 border-y border-mallGold/30">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-around items-center gap-8 md:gap-4">
+            <div class="text-center reveal">
+                <div class="text-2xl md:text-3xl font-bold text-mallGold mb-1 font-heading"><span class="counter" data-target="500">0</span>+</div>
+                <div class="text-white/60 uppercase text-[10px] tracking-[0.2em] font-medium">Active Vendors</div>
+            </div>
+            <div class="hidden md:block w-px h-10 bg-white/10"></div>
+            <div class="text-center reveal" style="transition-delay: 0.1s">
+                <div class="text-2xl md:text-3xl font-bold text-mallGold mb-1 font-heading"><span class="counter" data-target="10000">0</span>+</div>
+                <div class="text-white/60 uppercase text-[10px] tracking-[0.2em] font-medium">Total Products</div>
+            </div>
+            <div class="hidden md:block w-px h-10 bg-white/10"></div>
+            <div class="text-center reveal" style="transition-delay: 0.2s">
+                <div class="text-2xl md:text-3xl font-bold text-mallGold mb-1 font-heading">Est. 2008</div>
+                <div class="text-white/60 uppercase text-[10px] tracking-[0.2em] font-medium">Trusted Heritage</div>
+            </div>
+            <div class="hidden md:block w-px h-10 bg-white/10"></div>
+            <div class="text-center reveal" style="transition-delay: 0.3s">
+                <div class="text-2xl md:text-3xl font-bold text-mallGold mb-1 font-heading">7 Days</div>
+                <div class="text-white/60 uppercase text-[10px] tracking-[0.2em] font-medium">Always Open</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories Section -->
+    <section id="categories" class="py-24 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h3 class="text-xs font-bold uppercase tracking-[0.3em] text-mallRed mb-4">Shop by Department</h3>
+            <h2 class="text-4xl md:text-6xl font-black mb-4">Quality Imports</h2>
+            <div class="w-16 h-1 bg-mallGold mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Electronics -->
+            <div class="category-card reveal bg-white p-6 border border-gray-200 flex flex-col items-center text-center cursor-pointer group hover:border-mallRed transition-colors shadow-sm">
+                <div class="text-4xl mb-4 grayscale group-hover:grayscale-0 transition-all">📱</div>
+                <h3 class="text-xs font-black uppercase tracking-widest">Electronics</h3>
+                <p class="text-gray-400 text-[10px] mt-2 group-hover:text-gray-600 transition-colors uppercase font-bold tracking-tighter">Stalls 1-40</p>
+            </div>
+            <!-- Clothing & Fashion -->
+            <div class="category-card reveal bg-white p-6 border border-gray-200 flex flex-col items-center text-center cursor-pointer group hover:border-mallRed transition-colors shadow-sm" style="transition-delay: 0.05s">
+                <div class="text-4xl mb-4 grayscale group-hover:grayscale-0 transition-all">👕</div>
+                <h3 class="text-xs font-black uppercase tracking-widest">Fashion</h3>
+                <p class="text-gray-400 text-[10px] mt-2 group-hover:text-gray-600 transition-colors uppercase font-bold tracking-tighter">Hall A</p>
+            </div>
+            <!-- Kitchenware -->
+            <div class="category-card reveal bg-white p-6 border border-gray-200 flex flex-col items-center text-center cursor-pointer group hover:border-mallRed transition-colors shadow-sm" style="transition-delay: 0.1s">
+                <div class="text-4xl mb-4 grayscale group-hover:grayscale-0 transition-all">🍳</div>
+                <h3 class="text-xs font-black uppercase tracking-widest">Kitchenware</h3>
+                <p class="text-gray-400 text-[10px] mt-2 group-hover:text-gray-600 transition-colors uppercase font-bold tracking-tighter">Lower Level</p>
+            </div>
+            <!-- Toys & Games -->
+            <div class="category-card reveal bg-white p-6 border border-gray-200 flex flex-col items-center text-center cursor-pointer group hover:border-mallRed transition-colors shadow-sm" style="transition-delay: 0.15s">
+                <div class="text-4xl mb-4 grayscale group-hover:grayscale-0 transition-all">🧸</div>
+                <h3 class="text-xs font-black uppercase tracking-widest">Toys & Hobby</h3>
+                <p class="text-gray-400 text-[10px] mt-2 group-hover:text-gray-600 transition-colors uppercase font-bold tracking-tighter">Stalls 50-70</p>
+            </div>
+            <!-- Home Décor -->
+            <div class="category-card reveal bg-white p-6 border border-gray-200 flex flex-col items-center text-center cursor-pointer group hover:border-mallRed transition-colors shadow-sm" style="transition-delay: 0.2s">
+                <div class="text-4xl mb-4 grayscale group-hover:grayscale-0 transition-all">🛋️</div>
+                <h3 class="text-xs font-black uppercase tracking-widest">Home Décor</h3>
+                <p class="text-gray-400 text-[10px] mt-2 group-hover:text-gray-600 transition-colors uppercase font-bold tracking-tighter">Main Arcade</p>
+            </div>
+            <!-- Tools & Hardware -->
+            <div class="category-card reveal bg-white p-6 border border-gray-200 flex flex-col items-center text-center cursor-pointer group hover:border-mallRed transition-colors shadow-sm" style="transition-delay: 0.25s">
+                <div class="text-4xl mb-4 grayscale group-hover:grayscale-0 transition-all">🔧</div>
+                <h3 class="text-xs font-black uppercase tracking-widest">Tools</h3>
+                <p class="text-gray-400 text-[10px] mt-2 group-hover:text-gray-600 transition-colors uppercase font-bold tracking-tighter">West Wing</p>
+            </div>
+            <!-- Accessories -->
+            <div class="category-card reveal bg-white p-6 border border-gray-200 flex flex-col items-center text-center cursor-pointer group hover:border-mallRed transition-colors shadow-sm" style="transition-delay: 0.3s">
+                <div class="text-4xl mb-4 grayscale group-hover:grayscale-0 transition-all">💍</div>
+                <h3 class="text-xs font-black uppercase tracking-widest">Accessories</h3>
+                <p class="text-gray-400 text-[10px] mt-2 group-hover:text-gray-600 transition-colors uppercase font-bold tracking-tighter">Boutique Lane</p>
+            </div>
+            <!-- Beauty & Personal Care -->
+            <div class="category-card reveal bg-white p-6 border border-gray-200 flex flex-col items-center text-center cursor-pointer group hover:border-mallRed transition-colors shadow-sm" style="transition-delay: 0.35s">
+                <div class="text-4xl mb-4 grayscale group-hover:grayscale-0 transition-all">💄</div>
+                <h3 class="text-xs font-black uppercase tracking-widest">Beauty</h3>
+                <p class="text-gray-400 text-[10px] mt-2 group-hover:text-gray-600 transition-colors uppercase font-bold tracking-tighter">East Wing</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Deals / Hot Offers -->
+    <section id="deals" class="py-24 bg-mallBlack text-white overflow-hidden relative">
+        <!-- Abstract Decorations -->
+        <div class="absolute top-0 right-0 p-20 text-mallGold/10 text-9xl font-black heading pointer-events-none opacity-20">SALE</div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-black mb-4">Hot Offers <span class="text-mallGold tracking-tighter shimmer-text">🔥🔥</span></h2>
+                    <p class="text-gray-400 max-w-lg">Don't miss out on these limited-time promotions directly from our top vendors. Grab 'em before they're gone!</p>
+                </div>
+                <a href="#" class="text-mallGold font-bold hover:underline">View All Deals <i class="fa-solid fa-arrow-right-long ml-2"></i></a>
+            </div>
+
+            <!-- Scrolling Deals -->
+            <div class="flex gap-6 overflow-x-auto pb-10 custom-scrollbar scroll-smooth">
+                <!-- Deal 1 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-white text-mallBlack p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 bg-mallRed text-white px-4 py-1 rounded-full text-xs font-bold shimmer-bg">50% OFF</div>
+                    <div class="text-gray-400 uppercase text-[10px] font-bold tracking-widest mb-2">Electronics Department</div>
+                    <h3 class="text-2xl font-black mb-4 group-hover:text-mallRed transition-colors">Premium Laptop Bundle</h3>
+                    <p class="text-gray-500 text-sm mb-6">Get a high-performance laptop, mouse, and bag at half the standard retail price.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black text-mallRed">$499 <span class="text-gray-300 text-sm line-through">$999</span></span>
+                        <button class="bg-mallBlack text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-mallRed transition-colors">Claim Deal</button>
+                    </div>
+                </div>
+                <!-- Deal 2 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-white text-mallBlack p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 bg-mallRed text-white px-4 py-1 rounded-full text-xs font-bold shimmer-bg">BUY 3 GET 1 FREE</div>
+                    <div class="text-gray-400 uppercase text-[10px] font-bold tracking-widest mb-2">Fashion & Apparel</div>
+                    <h3 class="text-2xl font-black mb-4 group-hover:text-mallRed transition-colors">Seasonal Designer Wear</h3>
+                    <p class="text-gray-500 text-sm mb-6">Mix and match any designer outfits and get the fourth one absolutely free!</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black text-mallRed">Best Value</span>
+                        <button class="bg-mallBlack text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-mallRed transition-colors">Claim Deal</button>
+                    </div>
+                </div>
+                <!-- Deal 3 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-white text-mallBlack p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 bg-mallRed text-white px-4 py-1 rounded-full text-xs font-bold shimmer-bg">BULK DISCOUNT</div>
+                    <div class="text-gray-400 uppercase text-[10px] font-bold tracking-widest mb-2">Home & Kitchen</div>
+                    <h3 class="text-2xl font-black mb-4 group-hover:text-mallRed transition-colors">Kitchen Re-fit Sets</h3>
+                    <p class="text-gray-500 text-sm mb-6">Wholesale pricing available for full kitchen sets. Perfect for local restaurants.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black text-mallRed">-35% TOTAL</span>
+                        <button class="bg-mallBlack text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-mallRed transition-colors">Claim Deal</button>
+                    </div>
+                </div>
+                <!-- Deal 4 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-white text-mallBlack p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 bg-mallRed text-white px-4 py-1 rounded-full text-xs font-bold shimmer-bg">FLASH SALE</div>
+                    <div class="text-gray-400 uppercase text-[10px] font-bold tracking-widest mb-2">Toys & Hobby</div>
+                    <h3 class="text-2xl font-black mb-4 group-hover:text-mallRed transition-colors">Remote Control Cars</h3>
+                    <p class="text-gray-500 text-sm mb-6">Limited stock of 4K camera drones and high-speed RC cars. Selling fast!</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black text-mallRed">$129 <span class="text-gray-300 text-sm line-through">$250</span></span>
+                        <button class="bg-mallBlack text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-mallRed transition-colors">Claim Deal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Shop With Us -->
+    <section id="about" class="py-24 px-4 bg-mallOffWhite">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+            <div class="lg:w-1/2 reveal">
+                <h2 class="text-4xl md:text-6xl font-black mb-8 leading-tight">Your Trusted Shopping Partner <span class="text-mallRed underline decoration-mallGold">Since 2008.</span></h2>
+                <p class="text-gray-600 mb-10 text-lg leading-relaxed">China Mall has built a reputation for excellence by connecting local shoppers with the best that global markets have to offer. We pride ourselves on variety, quality, and most importantly, the trust of our community.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-mallBlack">
+                    <div class="flex gap-4">
+                        <div class="text-mallGold text-2xl"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Unbeatable Prices</h4>
+                            <p class="text-sm text-gray-500">Factory-direct sourcing ensures the best value for you.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="text-mallGold text-2xl"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Authentic Imports</h4>
+                            <p class="text-sm text-gray-500">Carefully vetted vendors providing high-quality goods.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="text-mallGold text-2xl"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Wide Variety</h4>
+                            <p class="text-sm text-gray-500">Over 10,000 unique products across multiple departments.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="text-mallGold text-2xl"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Trusted by Thousands</h4>
+                            <p class="text-sm text-gray-500">A staple in the local community with dedicated support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 relative reveal" style="transition-delay: 0.3s">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                    <!-- Placeholder representing the mall's grand facade -->
+                    <div class="aspect-square bg-gradient-to-br from-mallBlack to-mallRed flex items-center justify-center p-12">
+                        <div class="text-center">
+                            <i class="fa-solid fa-building-shopping text-mallGold text-9xl mb-8"></i>
+                            <h3 class="text-white text-3xl font-black">Experience the Grandeur</h3>
+                        </div>
+                    </div>
+                    <!-- Overlapping badge -->
+                    <div class="absolute -bottom-10 -left-10 bg-mallGold text-mallBlack p-10 rounded-3xl shadow-2xl hidden md:block animate-float">
+                        <div class="text-5xl font-black mb-1">15+</div>
+                        <div class="uppercase text-xs font-bold tracking-widest opacity-70">Years of Excellence</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendor Spotlight -->
+    <section id="vendors" class="py-24 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">Vendor Spotlight</h2>
+                <p class="text-gray-500">Meet some of the flagship stalls that make China Mall special.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Vendor 1 -->
+                <div class="bg-mallOffWhite p-1 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow reveal">
+                    <div class="h-48 bg-gradient-to-r from-blue-900 to-mallBlack flex items-center justify-center">
+                        <i class="fa-solid fa-microchip text-white text-6xl opacity-50"></i>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-black">Dragon Tech</h3>
+                                <p class="text-mallRed font-bold text-sm">Electronics Stalls 12-15</p>
+                            </div>
+                            <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-lg text-[10px] font-bold uppercase">Gold Member</span>
+                        </div>
+                        <p class="text-gray-500 mb-6 text-sm">Providing cutting-edge gadgets and repair services with a focus on durability and innovation.</p>
+                        <button class="w-full py-3 border-2 border-mallBlack rounded-xl font-bold hover:bg-mallBlack hover:text-white transition-all">Visit Stall</button>
+                    </div>
+                </div>
+                <!-- Vendor 2 -->
+                <div class="bg-mallOffWhite p-1 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow reveal" style="transition-delay: 0.1s">
+                    <div class="h-48 bg-gradient-to-r from-pink-900 to-mallBlack flex items-center justify-center">
+                        <i class="fa-solid fa-gem text-white text-6xl opacity-50"></i>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-black">Empress Fashion</h3>
+                                <p class="text-mallRed font-bold text-sm">Fashion Hall A - Stall 5</p>
+                            </div>
+                            <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-lg text-[10px] font-bold uppercase">Popular</span>
+                        </div>
+                        <p class="text-gray-500 mb-6 text-sm">Curated collection of eastern-inspired western wear. Exclusive silks and bespoke accessories found nowhere else.</p>
+                        <button class="w-full py-3 border-2 border-mallBlack rounded-xl font-bold hover:bg-mallBlack hover:text-white transition-all">Visit Stall</button>
+                    </div>
+                </div>
+                <!-- Vendor 3 -->
+                <div class="bg-mallOffWhite p-1 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow reveal" style="transition-delay: 0.2s">
+                    <div class="h-48 bg-gradient-to-r from-green-900 to-mallBlack flex items-center justify-center">
+                        <i class="fa-solid fa-house-chimney text-white text-6xl opacity-50"></i>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-black">Harmony Home</h3>
+                                <p class="text-mallRed font-bold text-sm">Home & Living Stalls 89-94</p>
+                            </div>
+                            <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-lg text-[10px] font-bold uppercase">Bulk Supplier</span>
+                        </div>
+                        <p class="text-gray-500 mb-6 text-sm">From smart kitchen tools to beautiful ceramics, Harmony Home brings peace and functionality to your living spaces.</p>
+                        <button class="w-full py-3 border-2 border-mallBlack rounded-xl font-bold hover:bg-mallBlack hover:text-white transition-all">Visit Stall</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-mallRed text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-black text-center mb-16">Customer Voices</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Testimonial 1 -->
+                <div class="bg-white/10 backdrop-blur-sm p-10 rounded-3xl border border-white/20 reveal">
+                    <div class="text-mallGold flex gap-1 mb-6">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-lg italic mb-8">"I've been shopping here for 5 years. There is simply no other place that offers this kind of variety at these prices. The staff is always helpful!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-mallGold rounded-full flex items-center justify-center text-mallBlack font-bold">JD</div>
+                        <div>
+                            <div class="font-bold">John Doe</div>
+                            <div class="text-xs opacity-60">Tech Enthusiast</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-white/10 backdrop-blur-sm p-10 rounded-3xl border border-white/20 reveal" style="transition-delay: 0.1s">
+                    <div class="text-mallGold flex gap-1 mb-6">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-lg italic mb-8">"Found amazing kitchenware for my restaurant. The bulk discounts saved me thousands. China Mall is a business owner's best friend."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-mallGold rounded-full flex items-center justify-center text-mallBlack font-bold">SM</div>
+                        <div>
+                            <div class="font-bold">Sarah Miller</div>
+                            <div class="text-xs opacity-60">Restaurateur</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-white/10 backdrop-blur-sm p-10 rounded-3xl border border-white/20 reveal" style="transition-delay: 0.2s">
+                    <div class="text-mallGold flex gap-1 mb-6">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-lg italic mb-8">"The atmosphere is electric. It feels like a high-end night market but with modern convenience. I always find something unique here."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-mallGold rounded-full flex items-center justify-center text-mallBlack font-bold">AK</div>
+                        <div>
+                            <div class="font-bold">Ahmed Khan</div>
+                            <div class="text-xs opacity-60">Lifestyle Blogger</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter / SMS Signup -->
+    <section class="py-24 px-4 bg-mallGold">
+        <div class="max-w-4xl mx-auto bg-mallBlack text-white p-10 md:p-20 rounded-[40px] shadow-2xl relative overflow-hidden reveal">
+            <!-- Decorative lantern icon -->
+            <div class="absolute -bottom-10 -right-10 text-mallGold/10 text-[200px] pointer-events-none">🏮</div>
+
+            <div class="relative z-10 text-center">
+                <h2 class="text-3xl md:text-5xl font-black mb-6">Get Exclusive Deals First</h2>
+                <p class="text-gray-400 mb-10 max-w-lg mx-auto">Join our VIP list and be the first to know about flash sales, vendor openings, and special holiday events.</p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+                    <input type="email" placeholder="Enter your email" class="flex-grow bg-white/10 border border-white/20 rounded-2xl px-6 py-4 focus:outline-none focus:border-mallGold transition-all" required>
+                    <button type="submit" class="bg-mallGold text-mallBlack px-10 py-4 rounded-2xl font-black hover:bg-white transition-colors">SUBSCRIBE</button>
+                </form>
+                <p class="mt-6 text-[10px] text-gray-500 uppercase tracking-widest font-bold">no spam. just rewards. unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Hours Section -->
+    <section id="contact" class="py-24 px-4 bg-mallOffWhite">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8">
+            <!-- Map Card -->
+            <div class="lg:w-2/3 h-[500px] bg-white rounded-lg overflow-hidden shadow-md border-t-4 border-mallRed">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3591.242967675276!2d28.2323719!3d-25.82861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!2sChina+Mall!5e0!3m2!1sen!2sza!4v1715817182000!5m2!1sen!2sza" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+            
+            <!-- Details Card -->
+            <div class="lg:w-1/3 flex flex-col bg-white p-10 shadow-md border-t-4 border-mallRed">
+                <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-mallRed mb-8">Plan Your Visit</h3>
+                
+                <div class="space-y-10 flex-grow">
+                    <div class="flex gap-4">
+                        <span class="text-mallRed text-xl"><i class="fa-solid fa-location-dot"></i></span>
+                        <div class="text-xs font-bold uppercase tracking-tight leading-relaxed">123 Dragon Street, Central District, Metro City, 4001</div>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="text-mallRed text-xl"><i class="fa-solid fa-clock"></i></span>
+                        <div class="text-xs font-medium">
+                            <span class="font-bold uppercase tracking-widest block mb-1">Open Daily</span>
+                            08:00 AM – 08:00 PM
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="text-mallRed text-xl"><i class="fa-solid fa-phone"></i></span>
+                        <div class="text-xs font-bold">+27 11 888 2000</div>
+                    </div>
+                </div>
+
+                <div class="mt-12">
+                    <a href="https://wa.me/27123456789" target="_blank" class="w-full py-4 bg-[#25D366] text-white flex items-center justify-center gap-2 font-bold uppercase text-[10px] tracking-widest rounded-sm shadow-xl hover:bg-green-600 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Concierge
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-mallBlack text-white py-20 px-4 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+            <div class="md:w-1/3">
+                <a href="#home" class="text-3xl font-heading font-black tracking-widest text-mallGold mb-6 inline-block">CHINA MALL</a>
+                <p class="text-gray-500 leading-relaxed mb-8">The heart of global trade in Metro City. We bring the world's market to your doorstep with quality, trust, and affordability.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-mallRed transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-mallRed transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-mallRed transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-12 md:w-1/2">
+                <div>
+                    <h4 class="font-black mb-6 uppercase text-xs tracking-widest text-mallGold">Quick Links</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#home" class="hover:text-white">Home</a></li>
+                        <li><a href="#categories" class="hover:text-white">Categories</a></li>
+                        <li><a href="#deals" class="hover:text-white">Hot Deals</a></li>
+                        <li><a href="#vendors" class="hover:text-white">Our Vendors</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-black mb-6 uppercase text-xs tracking-widest text-mallGold">Legal</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white">Vendor Portal</a></li>
+                        <li><a href="#" class="hover:text-white">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-600 text-xs font-bold tracking-widest uppercase">
+            <p>&copy; 2026 China Mall. All Rights Reserved.</p>
+            <p>Designed for Ultimate Conversion</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/27123456789" target="_blank" class="fixed bottom-6 right-6 w-16 h-16 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl z-50 whatsapp-pulse hover:scale-110 transition-transform">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Scroll Animations (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Animated Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        const toggleMenu = () => {
+            mobileMenu.classList.toggle('translate-x-full');
+        };
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Counter Animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    animateValue(entry.target, 0, target, 2000);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 1 });
+
+        document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.innerHTML = end;
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Smooth Scroll for Anchor Links (Manual for complex setups)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

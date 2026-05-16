@@ -1,0 +1,6 @@
+{
+  "name": "China Mall - Everything You Need Under One Roof",
+  "description": "Premium retail shopping mall showcasing a vast variety of Chinese imports, electronics, fashion, and household goods. Experience a high-end night market feel with unbeatable prices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
